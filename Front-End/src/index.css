@@ -1,5 +1,4 @@
-* {
-	padding: 0;
-	margin: 0;
-	box-sizing: border-box;
-}
+@import './globals.css';
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; }
