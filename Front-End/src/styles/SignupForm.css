@@ -1,0 +1,101 @@
+.su-form {
+    max-width: 480px;
+    margin: 32px auto;
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+    border: 1px solid #d8dce3;
+    border-radius: 12px;
+    font-family: system-ui, sans-serif;
+    background: #fff;
+    color: #1c2430;
+}
+
+.su-form * {
+    box-sizing: border-box;
+}
+
+.su-form h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.su-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.su-field {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+}
+
+.su-field label,
+.su-roles legend {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.su-field input,
+.su-field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    font: inherit;
+    border: 1px solid #b9c0cc;
+    border-radius: 8px;
+}
+
+.su-field [aria-invalid="true"] {
+    border-color: #b42318;
+}
+
+.su-roles {
+    display: flex;
+    gap: 20px;
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+}
+
+.su-roles label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.su-error {
+    color: #b42318;
+    font-size: .8rem;
+}
+
+.su-form button {
+    padding: 11px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #1f4fbf;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.su-form button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.su-status {
+    margin: 0;
+    text-align: center;
+}
+
+.su-success {
+    color: #067647;
+}
+
+.su-form button.su-secondary {
+    color: #1f4fbf;
+    background: #fff;
+    border: 1px solid #1f4fbf;
+}

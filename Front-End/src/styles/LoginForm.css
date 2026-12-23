@@ -1,0 +1,71 @@
+.lg-form {
+    max-width: 380px;
+    margin: 32px auto;
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+    border: 1px solid #d8dce3;
+    border-radius: 12px;
+    font-family: system-ui, sans-serif;
+    background: #fff;
+    color: #1c2430;
+}
+
+.lg-form * {
+    box-sizing: border-box;
+}
+
+.lg-form h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.lg-field {
+    display: grid;
+    gap: 4px;
+}
+
+.lg-field label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.lg-field input {
+    width: 100%;
+    padding: 9px 11px;
+    font: inherit;
+    border: 1px solid #b9c0cc;
+    border-radius: 8px;
+}
+
+.lg-field [aria-invalid="true"] {
+    border-color: #b42318;
+}
+
+.lg-error {
+    margin: 0;
+    color: #b42318;
+    font-size: .85rem;
+}
+
+.lg-form button {
+    padding: 11px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #1f4fbf;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.lg-form button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.lg-form button.lg-secondary {
+    color: #1f4fbf;
+    background: #fff;
+    border: 1px solid #1f4fbf;
+}
