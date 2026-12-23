@@ -6,32 +6,28 @@ A full-stack online bookstore application built to manage book sales, customer o
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React.js, TypeScript, Bootstrap 5, React Bootstrap |
+| Frontend | React.js, JavaScript, Pure CSS |
 | Backend | Node.js, Express.js |
 | Database | MySQL |
-| Frontend tooling | Vite, TypeScript, Oxlint |
+| Frontend tooling | Vite |
 | Backend database driver | mysql2 |
+
+> **Frontend decision:** The project uses plain JavaScript (not TypeScript) and custom CSS (not Bootstrap or another CSS framework) to keep development simple and consistent.
 
 ## Dependencies and Versions
 
-Versions below are the versions/ranges currently declared in the project's `package.json` files.
+The versions below reflect the dependencies currently declared in the project manifests. The frontend dependency list will be cleaned up to match the agreed React + JavaScript + Pure CSS stack as the frontend setup is updated.
 
 ### Frontend (`Front-End/package.json`)
 
-**Dependencies**
+**Core dependencies**
 - `react`: `^19.3.1`
 - `react-dom`: `^19.3.1`
 - `react-router-dom`: `^7.18.7`
-- `bootstrap`: `^5.3.9`
-- `react-bootstrap`: `^2.10.10`
 
-**Development dependencies**
-- `typescript`: `~7.0.2`
+**Development dependencies currently declared**
 - `vite`: `^8.4.0`
 - `@vitejs/plugin-react`: `^6.3.0`
-- `@types/node`: `^26.6.6`
-- `@types/react`: `^19.3.0`
-- `@types/react-dom`: `^19.3.0`
 - `oxlint`: `^1.94.0`
 
 ### Backend (`Back-End/package.json`)
@@ -64,14 +60,12 @@ Order_Processing_System/
 ├── Front-End/
 │   ├── public/
 │   ├── src/
-│   │   ├── App.tsx
-│   │   ├── main.tsx
+│   │   ├── App.jsx
+│   │   ├── main.jsx
 │   │   └── index.css
 │   ├── index.html
 │   ├── package.json
-│   ├── package-lock.json
-│   ├── tsconfig.json
-│   └── vite.config.ts
+│   └── vite.config.js
 │
 ├── .gitignore
 └── README.md
@@ -105,6 +99,15 @@ The system is designed to provide the following functionality:
 - Enforce data integrity through database constraints and triggers.
 - Maintain sample data for development and testing.
 
+## Development Workflow
+
+The project follows this agreed implementation order:
+
+1. Finalize and review the complete database schema.
+2. Build the frontend using React, JavaScript, Pure CSS, and temporary mock data.
+3. Implement the backend with Express.js, ensuring API request and response structures match what the frontend expects.
+4. Integrate the frontend with the backend APIs and test the complete system.
+
 ## Getting Started
 
 Clone the repository:
@@ -132,4 +135,4 @@ npm run dev
 
 Configure the database connection using environment variables in a local `.env` file in the backend directory. Create the MySQL database and execute the SQL scripts in the `Database` directory.
 
-> **Note:** This repository is currently under development. Some application features and database scripts may not yet be implemented.
+> **Note:** This repository is currently under development. Some application features and database scripts may not yet be implemented. The frontend file structure above represents the agreed JavaScript-based target structure; update the actual frontend scaffold and package manifest accordingly when frontend development begins.
