@@ -5,7 +5,7 @@ const seedBooks = [
   { isbn:'9780132350884', title:'Clean Code', author:'Robert C. Martin', publisher:'Prentice Hall', category:'Science', year:2008, price:34.99, stock:12, threshold:5, cover:'cover-code', description:'A practical guide to writing readable, maintainable software.' },
   { isbn:'9780062316097', title:'Sapiens', author:'Yuval Noah Harari', publisher:'Harper', category:'History', year:2014, price:22.75, stock:16, threshold:6, cover:'cover-sapiens', description:'A brief history of humankind and the ideas that shaped our world.' },
   { isbn:'9780307887894', title:'The Lean Startup', author:'Eric Ries', publisher:'Crown Business', category:'Science', year:2011, price:27, stock:4, threshold:5, cover:'cover-refactor', description:'A method for building businesses and products through continuous innovation.' },
-  { isbn:'978006 inter', title:'The Alchemist', author:'Paulo Coelho', publisher:'HarperOne', category:'Art', year:1988, price:18.5, stock:8, threshold:4, cover:'cover-alchemist', description:'A story about following your dreams and finding your purpose.' },
+  { isbn:'9780061122415', title:'The Alchemist', author:'Paulo Coelho', publisher:'HarperOne', category:'Art', year:1988, price:18.5, stock:8, threshold:4, cover:'cover-alchemist', description:'A story about following your dreams and finding your purpose.' },
   { isbn:'9780735211292', title:'Atomic Habits', author:'James Clear', publisher:'Avery', category:'Science', year:2018, price:24.5, stock:21, threshold:7, cover:'cover-habits', description:'A practical framework for building good habits.' },
   { isbn:'9780812981605', title:'Meditations', author:'Marcus Aurelius', publisher:'Modern Library', category:'Religion', year:2006, price:15, stock:2, threshold:4, cover:'cover-meditations', description:'Reflections on discipline, purpose, and living well.' },
   { isbn:'9780143127741', title:'The Art of Thinking Clearly', author:'Rolf Dobelli', publisher:'Harper', category:'Art', year:2013, price:19.25, stock:7, threshold:3, cover:'cover-city', description:'A collection of common thinking errors and ways to avoid them.' },
@@ -19,7 +19,7 @@ const seedOrders = [
 const seedSupply = [
   { id:'PO-208', publisher:'Modern Library', book:'Meditations', isbn:'9780812981605', quantity:20, date:'2026-12-21', status:'Pending' },
   { id:'PO-207', publisher:'Crown Business', book:'The Lean Startup', isbn:'9780307887894', quantity:20, date:'2026-12-20', status:'Pending' },
-  { id:'PO-206', publisher:'HarperOne', book:'The Alchemist', isbn:'978006 inter', quantity:20, date:'2026-12-17', status:'Confirmed' },
+  { id:'PO-206', publisher:'HarperOne', book:'The Alchemist', isbn:'9780061122415', quantity:20, date:'2026-12-17', status:'Confirmed' },
 ]
 const categories = ['Science','Art','Religion','History','Geography']
 const money = n => '$' + Number(n).toFixed(2)
