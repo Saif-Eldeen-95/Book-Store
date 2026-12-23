@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import './App.css'
 
 const seedBooks = [
   { isbn:'9780132350884', title:'Clean Code', author:'Robert C. Martin', publisher:'Prentice Hall', category:'Science', year:2008, price:34.99, stock:12, threshold:5, cover:'cover-code', description:'A practical guide to writing readable, maintainable software.' },
