@@ -53,7 +53,7 @@ Order_Processing_System/
 │   └── server.js
 │
 ├── Database/
-│   ├── shema.sql
+│   ├── bookstore_ddl.sql
 │   ├── triggers.sql
 │   └── sample_data.sql
 │
@@ -71,33 +71,64 @@ Order_Processing_System/
 └── README.md
 ```
 
-## Features
+## Database Schema
 
-The system is designed to provide the following functionality:
+Defined in `Database/bookstore_ddl.sql` (10 tables).
 
-### Customer Features
-- Create an account, log in, and manage a personal profile.
-- Browse and search the available books.
-- Add books to a shopping cart and manage cart items.
-- Place orders through a checkout process with credit-card information validation.
-- View previous orders and their details.
+| Table | Stores | Keys and main constraints |
+|---|---|---|
+| `publisher` | Name, address, phone number | PK `pub_id`; unique name |
+| `book` | ISBN, title, publication year, price, category, stock, threshold | PK `isbn`; FK to `publisher`; ISBN format, year 1850-2026, price > 0, stock and threshold >= 0; category is one of Science, Art, Religion, History, Geography |
+| `authors` | Author names | PK `auth_id` |
+| `book_author` | Authors of each book (many-to-many) | PK (`book_isbn`, `auth_id`) |
+| `users` | Admin and customer accounts, password hash, contact details, address, card | PK `user_id`; unique username and email; role is Admin or Customer; customers need a shipping address; card number and expiry date go together |
+| `cart` | Books in a customer's cart | PK (`user_id`, `book_isbn`); quantity > 0 |
+| `customer_order` | Customer sales orders | PK `corder_id`; FK to `users` |
+| `cust_order_item` | Books in each order, with the price at purchase time | PK (`corder_id`, `book_isbn`); quantity > 0 |
+| `publisher_order` | Replenishment orders and their status (Pending / Confirmed) | PK `porder_id`; FK to `publisher` and to the confirming admin |
+| `pub_order_item` | Books in each replenishment order | PK (`porder_id`, `book_isbn`); quantity > 0 |
 
-### Bookstore Administration
-- Manage books, authors, publishers, categories, and book information.
-- Monitor book stock and prevent inventory quantities from becoming negative.
-- Automatically create publisher replenishment orders when a book's stock falls below its reorder threshold.
-- Confirm received publisher orders and update the available stock.
-- View reports, including:
-  - Total sales within a selected period.
-  - The top five customers over the last three months.
-  - The top three best-selling books in each category.
-  - The number of replenishment orders for each book.
-  - Pending orders sent to publishers.
+Indexes: book title, book category, author name and customer order date.
 
-### Database Management
-- Store and relate customer, book, publisher, sales-order, and inventory data in MySQL.
-- Enforce data integrity through database constraints and triggers.
-- Maintain sample data for development and testing.
+## Triggers
+
+Defined in `Database/triggers.sql`.
+
+| Trigger | What it does |
+|---|---|
+| `trg_book_before_update` | Rejects an update that makes stock negative |
+| `trg_book_after_update` | Orders 20 copies from the publisher when stock drops below the threshold |
+| `trg_porder_before_insert` | Requires new publisher orders to be Pending |
+| `trg_porder_before_update` | Allows only an admin to confirm, and locks confirmed orders |
+| `trg_porder_after_update` | Adds the ordered quantity to stock on confirmation |
+| `trg_poi_before_insert` | Checks that the ordered book belongs to the order's publisher |
+| `trg_cart_before_insert` | Allows only customers to have a cart |
+| `trg_corder_before_insert` | Requires a customer with an unexpired card to place an order |
+| `trg_coi_before_insert` | Saves the book's current price on the order item |
+| `trg_coi_after_insert` | Deducts the purchased quantity from stock |
+
+## Frontend Pages
+
+The frontend currently runs on temporary mock data (`Front-End/src/api/`); the backend is not connected yet.
+
+### Guest
+- **Log in:** signs in and opens the admin or customer home page.
+- **Sign up:** creates a new customer account.
+
+### Admin
+- **Add Book:** adds a book with its authors, publisher and stock threshold.
+- **Modify Books:** searches for a book and updates its details or quantity.
+- **Publisher Orders:** lists pending replenishment orders and confirms them.
+- **Search Books:** searches books and shows their details and availability.
+- **Reports:** total sales in a period, top 5 customers (last 3 months), top 3 books per category, times a book was ordered, and pending publisher orders.
+
+### Customer
+- **Search Books:** searches books and adds them to the cart.
+- **Shopping Cart:** shows prices and the total, removes books and checks out with a credit card.
+- **My Orders:** shows past orders in detail.
+- **My Profile:** edits personal information and password.
+
+Logging out empties the customer's cart.
 
 ## Development Workflow
 
