@@ -20,28 +20,6 @@
     font-size: 1.4rem;
 }
 
-.lg-field {
-    display: grid;
-    gap: 4px;
-}
-
-.lg-field label {
-    font-size: .9rem;
-    font-weight: 600;
-}
-
-.lg-field input {
-    width: 100%;
-    padding: 9px 11px;
-    font: inherit;
-    border: 1px solid #b9c0cc;
-    border-radius: 8px;
-}
-
-.lg-field [aria-invalid="true"] {
-    border-color: #b42318;
-}
-
 .lg-error {
     margin: 0;
     color: #b42318;

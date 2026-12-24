@@ -1,0 +1,15 @@
+.message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eef2fb;
+}
+
+.message-success {
+    color: #067647;
+    background: #e8f6ee;
+}
+
+.message-error {
+    color: #b42318;
+    background: #fdecea;
+}

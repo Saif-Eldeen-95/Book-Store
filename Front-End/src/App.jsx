@@ -5,22 +5,25 @@ import SignupForm from "./pages/SignupForm";
 import AdminHome from "./pages/AdminHome";
 import CustomerHome from "./pages/CustomerHome";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { logout } from "./api/auth";
 import { homePath, loadUser, saveUser, clearUser } from "./utils/session";
 
 function AppRoutes() {
   const navigate = useNavigate();
   const [user, setUser] = useState(loadUser);
 
-  function handleLogin(data) {
-    const loggedIn = data.user ?? data;
-    saveUser(loggedIn);
-    setUser(loggedIn);
+  function updateUser(next) {
+    saveUser(next);
+    setUser(next);
+  }
+
+  function handleLogin(loggedIn) {
+    updateUser(loggedIn);
     navigate(homePath(loggedIn), { replace: true });
   }
 
   async function handleLogout() {
-    // The server should end the session and empty the customer's cart here.
-    await fetch("/api/logout", { method: "POST", credentials: "include" }).catch(() => { });
+    await logout(user.id); // also empties the cart
     clearUser();
     setUser(null);
     navigate("/", { replace: true });
@@ -54,7 +57,7 @@ function AppRoutes() {
         path="/customer/:section?"
         element={
           <ProtectedRoute user={user} path="/customer">
-            <CustomerHome user={user} onLogout={handleLogout} />
+            <CustomerHome user={user} onLogout={handleLogout} onUserChange={updateUser} />
           </ProtectedRoute>
         }
       />

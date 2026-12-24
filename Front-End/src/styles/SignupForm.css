@@ -26,49 +26,6 @@
     gap: 14px;
 }
 
-.su-field {
-    display: grid;
-    gap: 4px;
-    align-content: start;
-}
-
-.su-field label,
-.su-roles legend {
-    font-size: .9rem;
-    font-weight: 600;
-}
-
-.su-field input,
-.su-field textarea {
-    width: 100%;
-    padding: 9px 11px;
-    font: inherit;
-    border: 1px solid #b9c0cc;
-    border-radius: 8px;
-}
-
-.su-field [aria-invalid="true"] {
-    border-color: #b42318;
-}
-
-.su-roles {
-    display: flex;
-    gap: 20px;
-    border: 1px solid #d8dce3;
-    border-radius: 8px;
-}
-
-.su-roles label {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-}
-
-.su-error {
-    color: #b42318;
-    font-size: .8rem;
-}
-
 .su-form button {
     padding: 11px;
     font: inherit;

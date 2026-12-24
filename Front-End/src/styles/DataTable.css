@@ -1,0 +1,26 @@
+.table-wrap {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+}
+
+.table th,
+.table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #d8dce3;
+}
+
+.table th {
+    background: #eef0f4;
+    white-space: nowrap;
+}
+
+.table-empty {
+    color: var(--muted);
+}

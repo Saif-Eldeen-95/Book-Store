@@ -7,7 +7,7 @@ import "../styles/HomeLayout.css";
 export default function HomeLayout({ title, basePath, sections, user, onLogout }) {
   const { section } = useParams();
   const active = sections.find((item) => item.id === section);
-  const name = user?.fname ?? user?.first_name ?? user?.username;
+  const name = user.fname;
 
   return (
     <div className="home">
@@ -15,7 +15,9 @@ export default function HomeLayout({ title, basePath, sections, user, onLogout }
 
       <main className="home-main">
         {active ? (
-          <SectionPanel title={active.title} description={active.description} />
+          <SectionPanel key={active.id} title={active.title} description={active.description}>
+            {active.render()}
+          </SectionPanel>
         ) : (
           <>
             <h1>{title}</h1>

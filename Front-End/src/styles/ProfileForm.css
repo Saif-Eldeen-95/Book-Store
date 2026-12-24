@@ -1,0 +1,10 @@
+.profile-form {
+    display: grid;
+    gap: 12px;
+    max-width: 480px;
+}
+
+.profile-form h2 {
+    margin: 12px 0 0;
+    font-size: 1.1rem;
+}

@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { login } from "../api/auth";
+import Field from "../components/common/Field";
 import "../styles/LoginForm.css";
 
-export default function LoginForm({ apiUrl = "/api/login", onSuccess, onSignup }) {
+export default function LoginForm({ onSuccess, onSignup }) {
   const [values, setValues] = useState({ username: "", password: "" });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
@@ -25,20 +27,7 @@ export default function LoginForm({ apiUrl = "/api/login", onSuccess, onSignup }
     setLoading(true);
     setServerError("");
     try {
-      const res = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include", // keeps the session cookie
-        body: JSON.stringify({
-          username: values.username.trim(),
-          password: values.password,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || "Invalid username or password.");
-
-      // The server returns the role; use it to open the admin or customer screen.
-      onSuccess?.(data);
+      onSuccess?.(await login(values.username.trim(), values.password));
     } catch (err) {
       setServerError(err.message);
     } finally {
@@ -46,32 +35,13 @@ export default function LoginForm({ apiUrl = "/api/login", onSuccess, onSignup }
     }
   }
 
-  const field = (name, label, type, autoComplete) => (
-    <div className="lg-field">
-      <label htmlFor={`lg-${name}`}>{label}</label>
-      <input
-        id={`lg-${name}`}
-        name={name}
-        type={type}
-        autoComplete={autoComplete}
-        value={values[name]}
-        onChange={handleChange}
-        aria-invalid={Boolean(errors[name])}
-        aria-describedby={errors[name] ? `lg-${name}-error` : undefined}
-      />
-      {errors[name] && (
-        <span id={`lg-${name}-error`} className="lg-error">
-          {errors[name]}
-        </span>
-      )}
-    </div>
-  );
+  const bind = (name) => ({ name, value: values[name], error: errors[name], onChange: handleChange });
 
   return (
     <form className="lg-form" onSubmit={handleSubmit} noValidate>
       <h1>Log in</h1>
-      {field("username", "Username", "text", "username")}
-      {field("password", "Password", "password", "current-password")}
+      <Field label="Username" autoComplete="username" {...bind("username")} />
+      <Field label="Password" type="password" autoComplete="current-password" {...bind("password")} />
       <button type="submit" disabled={loading}>
         {loading ? "Logging in..." : "Log in"}
       </button>
