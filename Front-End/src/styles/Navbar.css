@@ -4,7 +4,7 @@
     align-items: center;
     gap: 16px;
     padding: 12px 24px;
-    background: var(--dark-blue);
+    background: var(--deep-blue);
 }
 
 .navbar-brand {
@@ -35,8 +35,8 @@
 
 .navbar-logout {
     font: inherit;
-    background: transparent;
-    border: 1px solid var(--sky-blue);
+    background: var(--slate-blue);
+    border: 1px solid var(--slate-blue);
     cursor: pointer;
 }
 

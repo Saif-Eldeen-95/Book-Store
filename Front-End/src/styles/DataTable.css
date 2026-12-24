@@ -13,11 +13,12 @@
 .table td {
     padding: 8px 10px;
     text-align: left;
-    border-bottom: 1px solid #d8dce3;
+    border-bottom: 1px solid var(--white);
 }
 
 .table th {
-    background: #eef0f4;
+    background: var(--orange);
+    color: var(--white);
     white-space: nowrap;
 }
 

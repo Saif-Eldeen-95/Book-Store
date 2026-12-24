@@ -3,15 +3,17 @@
     font: inherit;
     font-weight: 600;
     color: var(--white);
-    background: #1f4fbf;
-    border: 1px solid #1f4fbf;
+    background: var(--slate-blue);
     border-radius: 8px;
     cursor: pointer;
 }
+.btn:hover{
+    background: var(--sky-blue);
+}
 
 .btn-secondary {
-    color: #1f4fbf;
-    background: var(--white);
+    color: var(--white);
+    background: var(--slate-blue);
 }
 
 .btn-small {

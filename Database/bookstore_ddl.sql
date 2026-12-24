@@ -1,5 +1,5 @@
 CREATE DATABASE bookstore;
-
+USE bookstore;
 -- ========== TABLES ==========
 CREATE TABLE publisher (
     pub_id        INT AUTO_INCREMENT PRIMARY KEY,

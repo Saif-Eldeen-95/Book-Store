@@ -4,11 +4,11 @@
     padding: 24px;
     display: grid;
     gap: 14px;
-    border: 1px solid #d8dce3;
+    border: 1px solid var(--white);
     border-radius: 12px;
     font-family: system-ui, sans-serif;
-    background: #fff;
-    color: #1c2430;
+    background: var(--dark-blue);
+    color: var(--white);
 }
 
 .su-form * {
@@ -18,6 +18,7 @@
 .su-form h1 {
     margin: 0;
     font-size: 1.4rem;
+    text-align: center;
 }
 
 .su-row {
@@ -30,8 +31,8 @@
     padding: 11px;
     font: inherit;
     font-weight: 600;
-    color: #fff;
-    background: #1f4fbf;
+    color: var(--white);
+    background: var(--blue);
     border: 0;
     border-radius: 8px;
     cursor: pointer;
@@ -52,7 +53,7 @@
 }
 
 .su-form button.su-secondary {
-    color: #1f4fbf;
-    background: #fff;
-    border: 1px solid #1f4fbf;
+    color: var(--white);
+    background: var(--orange);
+    border: 1px solid var(--orange);
 }
