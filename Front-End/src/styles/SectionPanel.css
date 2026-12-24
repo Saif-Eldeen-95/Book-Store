@@ -1,0 +1,10 @@
+.section-panel {
+    padding: 20px;
+    border: 1px solid #d8dce3;
+    border-radius: 12px;
+    background: var(--white);
+}
+
+.section-panel-note {
+    color: var(--slate-blue);
+}

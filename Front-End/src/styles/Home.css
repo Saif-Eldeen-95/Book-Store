@@ -1,0 +1,93 @@
+.home {
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+    color: var(--dark-blue);
+}
+
+.home-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--dark-blue);
+}
+
+.home-brand {
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-nav {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.home-link,
+.home-logout {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.home-link:hover,
+.home-link.active {
+    background: var(--slate-blue);
+}
+
+.home-logout {
+    font: inherit;
+    background: transparent;
+    border: 1px solid var(--sky-blue);
+    cursor: pointer;
+}
+
+.home-logout:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+.home-main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.home-muted {
+    color: var(--slate-blue);
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.home-card,
+.home-panel {
+    padding: 20px;
+    border: 1px solid #d8dce3;
+    border-radius: 12px;
+    background: var(--white);
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+}
+
+.home-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.home-card:hover {
+    border-color: var(--orange);
+}
