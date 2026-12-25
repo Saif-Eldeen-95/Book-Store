@@ -192,23 +192,15 @@ exports.updateProfile = async (req, res) => {
 
 // LOGOUT
 exports.logout = async (req, res) => {
-    try {
-        const userId = req.params.userId;
+    const userId = req.params.userId;
 
-        if (Number(userId) !== req.user.id) {
-            return res.status(403).json({
-                message: "You cannot log out another user."
-            });
-        }
-
-        await require("../config/db").execute(
-            "DELETE FROM cart WHERE user_id = ?",
-            [userId]
-        );
-
-        res.json({ message: "Logged out successfully." });
-
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+    if (Number(userId) !== req.user.id) {
+        return res.status(403).json({
+            message: "You cannot log out another user."
+        });
     }
+
+    res.json({
+        message: "Logged out successfully."
+    });
 };
