@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
-
+const bookRoutes = require("./routes/bookRoutes");
 require("dotenv").config();
 
 const db = require("./config/db");
@@ -13,6 +13,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/books", bookRoutes);
 // Basic test route
 app.get("/", (req, res) => {
     res.send("Book-Store Backend is running!");
