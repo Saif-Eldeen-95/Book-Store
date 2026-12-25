@@ -1,0 +1,198 @@
+const db = require("../config/db");
+
+async function getCart(userId) {
+    const [rows] = await db.execute(
+        `SELECT
+            c.book_isbn AS isbn,
+            c.quantity,
+            b.title,
+            b.selling_price AS unitPrice,
+            b.stock_quantity AS stock
+         FROM cart c
+         JOIN book b ON c.book_isbn = b.isbn
+         WHERE c.user_id = ?
+         ORDER BY b.title`,
+        [userId]
+    );
+
+    return rows.map((item) => ({
+        ...item,
+        quantity: Number(item.quantity),
+        unitPrice: Number(item.unitPrice),
+        stock: Number(item.stock)
+    }));
+}
+
+async function addToCart(userId, isbn) {
+    const connection = await db.getConnection();
+
+    try {
+        await connection.beginTransaction();
+
+        const [books] = await connection.execute(
+            `SELECT isbn, title, stock_quantity
+             FROM book
+             WHERE isbn = ?
+             FOR UPDATE`,
+            [isbn]
+        );
+
+        if (books.length === 0) {
+            throw new Error("Book not found.");
+        }
+
+        const book = books[0];
+
+        const [cartItems] = await connection.execute(
+            `SELECT quantity
+             FROM cart
+             WHERE user_id = ? AND book_isbn = ?`,
+            [userId, isbn]
+        );
+
+        const currentQuantity = cartItems.length > 0
+            ? Number(cartItems[0].quantity)
+            : 0;
+
+        if (currentQuantity + 1 > Number(book.stock_quantity)) {
+            throw new Error(
+                `Only ${book.stock_quantity} copies of "${book.title}" are available.`
+            );
+        }
+
+        await connection.execute(
+            `INSERT INTO cart (user_id, book_isbn, quantity)
+             VALUES (?, ?, 1)
+             ON DUPLICATE KEY UPDATE quantity = quantity + 1`,
+            [userId, isbn]
+        );
+
+        await connection.commit();
+
+        return getCart(userId);
+    } catch (error) {
+        await connection.rollback();
+        throw error;
+    } finally {
+        connection.release();
+    }
+}
+
+async function removeFromCart(userId, isbn) {
+    await db.execute(
+        "DELETE FROM cart WHERE user_id = ? AND book_isbn = ?",
+        [userId, isbn]
+    );
+
+    return getCart(userId);
+}
+
+async function checkout(userId) {
+    const connection = await db.getConnection();
+
+    try {
+        await connection.beginTransaction();
+
+        const [cartItems] = await connection.execute(
+            `SELECT
+                c.book_isbn AS isbn,
+                c.quantity,
+                b.title,
+                b.stock_quantity AS stock
+             FROM cart c
+             JOIN book b ON c.book_isbn = b.isbn
+             WHERE c.user_id = ?
+             FOR UPDATE`,
+            [userId]
+        );
+
+        if (cartItems.length === 0) {
+            throw new Error("Your cart is empty.");
+        }
+
+        for (const item of cartItems) {
+            if (Number(item.quantity) > Number(item.stock)) {
+                throw new Error(
+                    `Not enough stock for "${item.title}". Available: ${item.stock}.`
+                );
+            }
+        }
+
+        const [users] = await connection.execute(
+            `SELECT role, credit_card_number, expiry_date
+             FROM users
+             WHERE user_id = ?`,
+            [userId]
+        );
+
+        if (
+            users.length === 0 ||
+            users[0].role !== "Customer" ||
+            !users[0].credit_card_number ||
+            !users[0].expiry_date ||
+            new Date(users[0].expiry_date) < new Date(new Date().toDateString())
+        ) {
+            throw new Error(
+                "A customer with a valid, unexpired credit card is required."
+            );
+        }
+
+        const [orderResult] = await connection.execute(
+            "INSERT INTO customer_order (user_id) VALUES (?)",
+            [userId]
+        );
+
+        const orderId = orderResult.insertId;
+
+        for (const item of cartItems) {
+            await connection.execute(
+                `INSERT INTO cust_order_item
+                 (corder_id, book_isbn, quantity)
+                 VALUES (?, ?, ?)`,
+                [orderId, item.isbn, item.quantity]
+            );
+        }
+
+        await connection.execute(
+            "DELETE FROM cart WHERE user_id = ?",
+            [userId]
+        );
+
+        const [orderItems] = await connection.execute(
+            `SELECT
+                i.book_isbn AS isbn,
+                b.title,
+                i.quantity,
+                i.unit_price AS unitPrice
+             FROM cust_order_item i
+             JOIN book b ON i.book_isbn = b.isbn
+             WHERE i.corder_id = ?`,
+            [orderId]
+        );
+
+        await connection.commit();
+
+        return {
+            id: orderId,
+            userId,
+            date: new Date().toISOString(),
+            items: orderItems.map((item) => ({
+                ...item,
+                quantity: Number(item.quantity),
+                unitPrice: Number(item.unitPrice)
+            }))
+        };
+    } catch (error) {
+        await connection.rollback();
+        throw error;
+    } finally {
+        connection.release();
+    }
+}
+
+module.exports = {
+    getCart,
+    addToCart,
+    removeFromCart,
+    checkout
+};
