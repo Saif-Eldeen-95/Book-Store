@@ -87,7 +87,11 @@ async function removeFromCart(userId, isbn) {
     return getCart(userId);
 }
 
-async function checkout(userId) {
+async function clearCart(userId) {
+    await db.execute("DELETE FROM cart WHERE user_id = ?", [userId]);
+}
+
+async function checkout(userId, card, expiry) {
     const connection = await db.getConnection();
 
     try {
@@ -118,24 +122,13 @@ async function checkout(userId) {
             }
         }
 
-        const [users] = await connection.execute(
-            `SELECT role, credit_card_number, expiry_date
-             FROM users
+                // Save the card; trg_corder_before_insert checks it
+        await connection.execute(
+            `UPDATE users
+             SET credit_card_number = ?, expiry_date = LAST_DAY(?)
              WHERE user_id = ?`,
-            [userId]
+            [card, `${expiry}-01`, userId]
         );
-
-        if (
-            users.length === 0 ||
-            users[0].role !== "Customer" ||
-            !users[0].credit_card_number ||
-            !users[0].expiry_date ||
-            new Date(users[0].expiry_date) < new Date(new Date().toDateString())
-        ) {
-            throw new Error(
-                "A customer with a valid, unexpired credit card is required."
-            );
-        }
 
         const [orderResult] = await connection.execute(
             "INSERT INTO customer_order (user_id) VALUES (?)",
@@ -194,5 +187,6 @@ module.exports = {
     getCart,
     addToCart,
     removeFromCart,
+    clearCart,
     checkout
 };

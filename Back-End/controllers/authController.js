@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const Cart = require("../models/Cart");
 
 function publicUser(user) {
     return {
@@ -200,7 +201,10 @@ exports.logout = async (req, res) => {
         });
     }
 
-    res.json({
-        message: "Logged out successfully."
-    });
+        try {
+        await Cart.clearCart(userId);
+        res.json({ message: "Logged out successfully." });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 };
