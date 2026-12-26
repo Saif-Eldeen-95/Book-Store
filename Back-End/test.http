@@ -1,0 +1,95 @@
+@api = http://localhost:5000/api
+@isbn = 9780000000011
+
+### A. Admin login
+# @name admin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"username":"admin","password":"admin123"}
+
+### B. Create customer (only once)
+POST {{api}}/auth/signup
+Content-Type: application/json
+
+{"username":"nour","password":"nour12345","fname":"Nour","lname":"Hassan","email":"nour@test.com","phone":"01011111111","address":"Alexandria"}
+
+### C. Customer login
+# @name cust
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"username":"nour","password":"admin123"}
+
+### 1. Add to cart (send TWICE)
+POST {{api}}/cart/{{cust.response.body.$.id}}/items/{{isbn}}
+Authorization: Bearer {{cust.response.body.$.token}}
+
+### 2. Bad card: expect 400
+POST {{api}}/cart/{{cust.response.body.$.id}}/checkout
+Authorization: Bearer {{cust.response.body.$.token}}
+Content-Type: application/json
+
+{"card":"123","expiry":"2030-12"}
+
+### 3. Good card: expect 201
+POST {{api}}/cart/{{cust.response.body.$.id}}/checkout
+Authorization: Bearer {{cust.response.body.$.token}}
+Content-Type: application/json
+
+{"card":"4111111111111111","expiry":"2030-12"}
+
+### 4. My orders: total 440
+GET {{api}}/orders/customer/{{cust.response.body.$.id}}
+Authorization: Bearer {{cust.response.body.$.token}}
+
+### 5. Pending orders: 20 copies
+# @name pending
+GET {{api}}/orders/publisher/pending
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 6. Confirm (send again for 7: expect 400)
+PUT {{api}}/orders/publisher/{{pending.response.body.$[0].id}}/confirm
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 8. Book stock: 29
+GET {{api}}/books?isbn={{isbn}}
+
+### 9. Sales today: 2 books, 440
+GET {{api}}/reports/sales?from={{$localDatetime 'YYYY-MM-DD'}}&to={{$localDatetime 'YYYY-MM-DD'}}
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 10. Top customers: Nour, 440
+GET {{api}}/reports/top-customers
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 11. Top books: 2 copies
+GET {{api}}/reports/top-books?category=Science
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 12. Times ordered: 1
+GET {{api}}/reports/times-ordered/{{isbn}}
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 13. Customer on a report: expect 403
+GET {{api}}/reports/top-customers
+Authorization: Bearer {{cust.response.body.$.token}}
+
+### 14. Negative stock: expect 400
+PUT {{api}}/books/{{isbn}}
+Authorization: Bearer {{admin.response.body.$.token}}
+Content-Type: application/json
+
+{"stock":-1}
+
+### 15a. Add to cart again
+POST {{api}}/cart/{{cust.response.body.$.id}}/items/{{isbn}}
+Authorization: Bearer {{cust.response.body.$.token}}
+
+### 15b. Logout
+POST {{api}}/auth/logout/{{cust.response.body.$.id}}
+Authorization: Bearer {{cust.response.body.$.token}}
+
+### 15c. Cart: expect []
+GET {{api}}/cart/{{cust.response.body.$.id}}
+Authorization: Bearer {{cust.response.body.$.token}}
